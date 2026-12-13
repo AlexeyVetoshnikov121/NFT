@@ -1,0 +1,70 @@
+@use '../helpers' as *;
+
+.art {
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        min-height: rem(1325);
+        justify-content: space-between;
+        padding-bottom: rem(150);
+        padding-top: rem(60);
+
+        @include laptop {
+            min-height: auto;
+            row-gap: rem(80);
+            padding-bottom: rem(80);
+            padding-top: rem(40);
+        }
+
+        @include mobile {
+            padding-top: rem(20);
+            padding-bottom: rem(40);
+            row-gap: rem(40);
+        }
+    }
+
+    &__collections-block {
+        position: relative;
+
+        @include laptop {
+            justify-self: center;
+        }
+    }
+
+    &__block {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(57);
+
+        @include laptop {
+            row-gap: rem(32);
+            align-items: center;
+        }
+
+        @include mobile {
+            row-gap: rem(16);
+        }
+    }
+
+    &__collections {
+        display: flex;
+        flex-direction: column;
+
+        row-gap: rem(55);
+
+        @include laptop {
+            row-gap: rem(35);
+        }
+
+        @include mobile {
+            row-gap: rem(20);
+        }
+    }
+
+    &__collections-title {
+        font-family: var(--font-family--base);
+        align-self: center;
+        letter-spacing: -0.3%;
+    }
+
+}

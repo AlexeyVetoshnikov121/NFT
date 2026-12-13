@@ -1,0 +1,21 @@
+@use '../helpers' as *;
+
+.icon {
+    display: flex;
+
+    &::after {
+        --sizeWalletImage: #{rem(17)};
+
+        content: '';
+        
+        @include square(var(--sizeWalletImage));
+    }
+
+    &-pink--wallet {
+        &::after {
+            background: url("../icons/wallet.svg") center/cover no-repeat;
+            transition-duration: var(--transition-duration);
+        }
+    }
+
+}

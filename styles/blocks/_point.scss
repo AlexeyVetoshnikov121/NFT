@@ -1,0 +1,24 @@
+@use '../helpers' as *;
+
+.point {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    &.is-icon {
+        &::after {
+            background: url("../icons/svg-theme-light/point-black.svg") center/cover no-repeat;
+        }
+    }
+
+    &::after {
+        position: absolute;
+
+        content: '';
+
+        width: rem(10);
+        height: rem(15);
+        background: url("../icons/point.svg") center/cover no-repeat;
+        left: 0;
+    }
+}

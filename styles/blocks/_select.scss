@@ -1,0 +1,121 @@
+@use '../helpers' as *;
+
+.select {
+    &__label {
+        margin-bottom: rem(10);
+    }
+
+    &__button {
+        position: relative;
+        margin-bottom: rem(49);
+        height: rem(70);
+        cursor: pointer;
+
+        @include laptop {
+            margin-bottom: rem(29);
+            padding: rem(8);
+            height: rem(45);
+        }
+
+        @include mobile {
+            margin-bottom: rem(18);
+        }
+    }
+
+    &__preview-info {
+        position: relative;
+        display: flex;
+        column-gap: rem(12);
+        align-items: center;
+
+        @include mobile {
+            column-gap: rem(8);
+        }
+
+        &.is-open {
+            &::after {
+                rotate: 180deg;
+            }
+        }
+
+        &::after {
+            --sizeArrowDownSelect: #{rem(15)};
+            position: absolute;
+            content: '';
+
+            @include square(var(--sizeArrowDownSelect));
+            right: 0;
+            background: url("../icons/arrow-down.svg") center/cover no-repeat;
+            transition-duration: var(--transition-duration);
+
+            @include laptop {
+                background-size: rem(18) rem(18) !important;
+            }
+        }
+
+        &.is-icon {
+            &::after {
+                background: url("../icons/svg-theme-light/arrow-down-black.svg") center/cover no-repeat;
+            }
+        }
+    }
+
+    &__preview-title {
+        @include flued-text(18, 10);
+    }
+
+    &__dropdown {
+        display: flex;
+        opacity: 0;
+        visibility: hidden;
+        flex-direction: column;
+        row-gap: rem(4);
+        position: absolute;
+        width: 100%;
+        left: 0;
+        background-color: inherit;
+        padding: rem(20);
+        border-radius: rem(9);
+        transition-duration: var(--transition-duration);
+
+        @include laptop {
+            padding: rem(8);
+            row-gap: rem(2);
+            border-radius: rem(6);
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+
+        &.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    &__option {
+        @include flued-text(18, 12);
+        padding: rem(6);
+        border-radius: rem(6);
+        transition-duration: var(--transition-duration);
+
+        @include laptop {
+            border-radius: rem(4);
+        }
+
+        &.is-active {
+            background: url("../icons/checkbox.svg") center/rem(25) rem(25) no-repeat;
+            background-position: 98% center;
+            background-color: var(--color-pink) !important;
+
+            @include laptop {
+                background-size: rem(18) rem(18);
+            }
+        }
+    }
+
+    &__preview-robot {
+        @include laptop {
+            width: rem(30);
+        }
+    }
+}

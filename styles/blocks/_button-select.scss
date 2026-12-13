@@ -1,0 +1,53 @@
+@use '../helpers' as *;
+
+.button-select {
+    @include flex-center;
+    @include flued-text(15, 12);
+    color: var(--color-light);
+    font-weight: 700;
+    background-color: transparent;
+    padding-block: rem(8);
+    padding-inline: rem(22);
+    border-radius: var(--border-radius);
+    border: var(--border);
+    column-gap: rem(6);
+
+    &.is-icon {
+        border: rem(2) solid var(--color-dark);
+        color: var(--color-dark);
+        
+        &::after {
+            background: url("../icons/svg-theme-light/arrow-down-black.svg") center/cover no-repeat;
+        }
+
+        @include hover {
+            color: var(--color-dark);
+        }
+    }
+
+    &--arrow-down {
+        &::after {
+            content: '';
+
+            width: rem(19);
+            height: rem(11);
+            background: url("../icons/arrow-down.svg") center/cover no-repeat;
+        }
+    }
+
+    &--downoload {
+        &::after {
+            content: '';
+
+            width: rem(24);
+            height: rem(24);
+            background: url("../icons/downoload.svg") center/cover no-repeat;
+        }
+    }
+
+
+    @include hover {
+        opacity: 0.6;
+        color: var(--color-light);
+    }
+}

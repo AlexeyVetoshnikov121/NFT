@@ -1,0 +1,63 @@
+@use './functions' as *;
+
+$help-desktop: 1450.98;
+$laptop: 1140.98;
+$help-media: 850.98;
+$mobile: 786.98;
+$mobile-s: 467.98;
+
+@mixin help-desktop {
+    @media (width < rem(1450)) {
+        @content;
+    }
+}
+
+@mixin laptop {
+    @media (width < rem($laptop)) {
+        @content;
+    }
+}
+@mixin laptop-above {
+    @media (width > rem($laptop)) {
+        @content;
+    }
+}
+@mixin help-media {
+    @media (width < rem(850)) {
+        @content;
+    }
+}
+@mixin mobile {
+    @media (width < rem($mobile)) {
+        @content;
+    }
+}
+@mixin mobile-above {
+    @media (width > rem($mobile)) {
+        @content;
+    }
+}
+@mixin mobile-s {
+    @media (width < rem($mobile-s)) {
+        @content;
+    }
+}
+@mixin mobile-s-above {
+    @media (width > rem($mobile-s)) {
+        @content;
+    }
+}
+
+@mixin hover {
+    @media (any-hover: hover) {
+        &:hover {
+            @content;
+        }
+    }
+
+    @media (any-hover: none) {
+        &:active {
+            @content;
+        }
+    }
+}

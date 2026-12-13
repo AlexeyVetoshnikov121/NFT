@@ -1,0 +1,32 @@
+@use '../helpers' as *;
+
+.file {
+    @include flex-center(true);
+    flex-direction: column;
+    row-gap: rem(16);
+    height: rem(204);
+    width: 100%;
+    margin-top: rem(8);
+    margin-bottom: rem(35);
+    border-radius: rem(20);
+
+    @include laptop {
+        margin-bottom: rem(25);
+        border-radius: rem(8);
+        height: rem(154);
+    }
+
+    @include mobile {
+        margin-bottom: rem(15);
+    }
+
+    &__description {
+        color: #B6B6B6 !important;
+    }
+
+    &__input {
+        position: absolute;
+        top: rem(-99999);
+        left: rem(-99999);
+    }
+}

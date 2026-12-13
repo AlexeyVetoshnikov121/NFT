@@ -1,0 +1,119 @@
+@use '../helpers' as *;
+
+.info {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    row-gap: rem(23);
+    padding-block: rem(8);
+
+    @include laptop {
+        row-gap: rem(14);
+    }
+
+    @include mobile {
+        padding-inline: rem(8);
+    }
+
+    &__image {
+        @include mobile {
+            width: rem(28);
+        }
+    }
+
+    &__block {
+        &-top {
+            display: flex;
+            align-items: center;
+            column-gap: rem(8);
+        }
+
+        &-bottom {
+            display: flex;
+            flex-direction: column;
+            row-gap: rem(18);
+
+            @include laptop {
+                row-gap: rem(12);
+                height: 100%
+
+            }
+        }
+    }
+
+    &__product {
+        @include flued-text(32, 22);
+        line-height: 1.25;
+        letter-spacing: -0.3%;
+    }
+
+    &__more-info {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(15);
+        align-items: start;
+
+        @include laptop {
+            row-gap: rem(8)
+        }
+    }
+    
+    &__subtitle {
+        @include flued-text(12, 10);
+        line-height: 1.33;
+        font-weight: 400;
+        color: var(--milk-white);
+        max-width: rem(190);
+
+        &.is-dark {
+            color: var(--color-dark);
+        }
+
+        @include laptop {
+            max-width: rem(250);
+        }
+    }
+
+    &__result-info {
+        display: flex;
+        grid-template-columns: 1fr 1fr;
+        column-gap: rem(46);
+        align-items: start;
+    }
+
+    &__result-points,
+    &__result-time {
+        display: grid;
+        row-gap: rem(4);
+    }
+
+    &__result-points-numbers {
+        padding-left: rem(15);
+        line-height: 1;
+    }
+
+    &__result-time-numbers {
+        line-height: 1;
+    }
+
+    &__result-description {
+        line-height: 1.5;
+    }
+
+    &__button {
+        max-height: rem(50);
+        padding: rem(15);
+        border-radius: rem(16);
+        max-width: rem(224);
+
+        @include laptop {
+            max-height: rem(45);
+            margin-top: auto;
+            border-radius: rem(8);
+        }
+    }
+    
+    &__wallet-title {
+        line-height: 0;
+    }
+}

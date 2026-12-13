@@ -1,0 +1,18 @@
+@use '../helpers' as *;
+
+.section {
+
+    &:has(.tabs) {
+        &:nth-child(2) {
+            margin-top: rem(-550);
+        }
+    }
+
+    &:has(.create) {
+        margin-top: rem(-580);
+
+        @include mobile {
+            margin-top: rem(-650);
+        }
+    }
+}

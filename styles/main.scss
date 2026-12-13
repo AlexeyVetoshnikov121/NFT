@@ -1,0 +1,48 @@
+@use 'fonts';
+@use 'variables';
+@use 'normalize';
+@use 'utils';
+@use 'globals';
+
+@use 'blocks/header';
+@use 'blocks/burger-button';
+@use 'blocks/button';
+@use 'blocks/connect';
+@use 'blocks/icon';
+@use 'blocks/menu';
+@use 'blocks/search';
+
+@use 'blocks/art';
+@use 'blocks/info';
+@use 'blocks/list';
+@use 'blocks/card';
+@use 'blocks/like';
+@use 'blocks/point';
+
+@use 'blocks/leaderboard';
+@use 'blocks/person-card';
+
+@use 'blocks/explore';
+@use 'blocks/button-select';
+
+@use 'blocks/mobile';
+
+@use 'blocks/footer';
+@use 'blocks/soc1als';
+
+@use 'blocks/amazing';
+@use 'blocks/tabs';
+@use 'blocks/section';
+@use 'blocks/card-detail';
+
+@use 'blocks/artist';
+@use 'blocks/action';
+@use 'blocks/radial-gradient';
+
+@use 'blocks/create';
+@use 'blocks/field';
+@use 'blocks/file';
+@use 'blocks/select';
+
+@use 'blocks/about';
+@use 'blocks/future';

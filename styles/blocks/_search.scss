@@ -1,0 +1,42 @@
+@use '../helpers' as *;
+
+.search {
+    padding: rem(13);
+    padding-left: rem(55);
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    min-width: rem(284);
+
+    &.is-icon {
+        background-color: var(--milk-white);
+        border: rem(1) solid var(--color-dark);
+        color: var(--color-dark);
+        &::placeholder {
+            color: #B7B7B7;
+        }
+        & + svg * {
+            fill: #B7B7B7;
+        }
+    }
+
+    &:focus {
+        border: 1px solid var(--color-pink);
+    }
+
+    @include laptop {
+        padding-left: rem(45);
+        min-width: rem(189);
+    }
+
+    @include mobile {
+        max-width: rem(126);
+    }
+
+    &::placeholder {
+        @include flued-text(18, 14);
+        font-family: var(--font-family--base);
+        color: var(--color-light);
+    }
+}

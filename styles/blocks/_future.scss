@@ -1,0 +1,82 @@
+@use '../helpers' as *;
+
+.future {
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(20); //надо будет поменять!
+        margin-top: rem(80);
+
+        @include mobile {
+            margin-top: rem(60);
+        }
+    }
+    
+    &__info {
+        display: flex;
+        align-items: center;
+        column-gap: rem(155);
+
+        @include laptop {
+            column-gap: rem(120);
+        }
+
+        @include mobile {
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+    }
+    
+    &__titles {
+        display: flex;
+        flex-direction: column;
+        margin-top: rem(40);
+        width: rem(480);
+    }
+
+    .about__title {
+        margin-bottom: rem(44);
+
+        @include laptop {
+            margin-bottom: rem(24);
+        }
+    }
+
+    .about__title,
+    .about__subtitle {
+        @include mobile {
+            max-width: rem(300);
+        }
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(4, rem(100));
+        column-gap: rem(200);
+        justify-content: center;
+        padding-top: rem(200);
+        padding-bottom: rem(80);
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    &__image {
+        align-self: center;
+    }
+
+    &__title {
+        font-weight: 600;
+        line-height: 1.5;
+        padding-top: rem(30);
+    }
+
+    &__subtitle {
+        font-weight: 400;
+    }
+}

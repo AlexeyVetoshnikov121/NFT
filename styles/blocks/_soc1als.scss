@@ -1,0 +1,46 @@
+@use '../helpers' as *;
+
+.soc1als {
+    padding-top: rem(40);
+
+    @include laptop {
+        padding-top: rem(20);
+    }
+
+    &__list {
+        display: flex;
+        justify-content: center;
+        column-gap: rem(21);
+
+        @include laptop {
+            column-gap: rem(17);
+        }
+
+        @include mobile {
+            justify-content: start;
+            column-gap: rem(12);
+        }
+    }
+
+    &__link[class] {
+        --sizeContactLink: #{rem(35)};
+
+        @include flex-center;
+        @include square(var(--sizeContactLink));
+        background-color: var(--color-gray);
+        border-radius: 50%;
+
+        @include hover {
+            opacity: 0.6;
+            color: var(--color-light);
+        }
+
+        @include laptop {
+            --sizeContactLink: #{rem(30)};
+
+            svg {
+                width: rem(14);
+            }
+        }
+    }
+}

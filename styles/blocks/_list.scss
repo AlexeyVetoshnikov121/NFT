@@ -1,0 +1,50 @@
+@use '../helpers' as *;
+
+.list {
+    display: grid;
+    
+    &-grid--4-cols {
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: rem(23);
+
+        @include laptop {
+            grid-template-columns: repeat(2, 1fr);
+            row-gap: rem(16);
+            column-gap: rem(16);
+        }
+
+        @include mobile-s {
+            grid-template-columns: 1fr;
+            row-gap: rem(8);
+        }
+    }
+
+    &-grid--2-cols {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: rem(54);
+
+        @include laptop {
+            column-gap: rem(24);
+            grid-template-columns: 1fr;
+            row-gap: rem(20);
+        }
+    }
+
+    &-grid--5-cols {
+        grid-template-columns: repeat(5, 1fr);
+        column-gap: rem(80);
+
+        @include laptop {
+            display: flex;
+            justify-content: center;
+            row-gap: rem(40);
+            column-gap: rem(60);
+            flex-wrap: wrap;
+        }
+
+        @include mobile {
+            column-gap: rem(40);
+        }
+      
+    }
+}

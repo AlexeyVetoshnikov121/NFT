@@ -1,0 +1,127 @@
+@use '../helpers' as *;
+
+.menu {
+    @include abs-center; //перебиваю другим позиционированием внизу
+    position: fixed;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+
+    row-gap: rem(50);
+    background-color: #333333;
+    border-radius: rem(11);
+    padding-top: rem(70);
+    padding-inline: rem(40);
+    padding-bottom: rem(58);
+    width: rem(430);
+    color: var(--color-light);
+    transition-duration: var(--transition-duration);
+
+    @include laptop {
+        width: rem(380);
+        row-gap: rem(30);
+        padding: rem(50) rem(20) rem(38) rem(20);
+    }
+
+    @include mobile-s {
+        width: rem(320);
+        row-gap: rem(20);
+        padding: rem(40) rem(10) rem(24) rem(10);
+    }
+
+    &:not(.is-visible) {
+        scale: 0;
+    }
+
+    &__titles {
+        position: relative;
+        display: grid;
+        align-self: center;
+        row-gap: rem(20);
+        text-align: center;
+
+        @include laptop {
+            row-gap: rem(14);
+        }
+
+        @include mobile-s {
+            row-gap: rem(10);
+        }
+
+        p {
+            justify-self: center;
+            max-width: rem(283);
+            @include flued-text(13, 12);
+        }
+    }
+
+    &__title {
+        @include flued-text(30, 20)
+    }
+
+    &__buttons {
+        display: grid;
+        row-gap: rem(25);
+
+        @include laptop {
+            row-gap: rem(18);
+        }
+
+        @include mobile-s {
+            row-gap: rem(12);
+        }
+    }
+
+    &__button {
+        max-width: 100%;
+        align-self: normal;
+        padding-block: rem(15);
+
+        @include laptop {
+            padding: rem(12) rem(14);
+            justify-self: center;
+            max-width: rem(250);
+            border-radius: rem(14);
+        }
+
+        @include mobile-s {
+            border-radius: rem(8);
+        }
+    }
+
+    &__cross-button {   
+        --sizeCrossLineInButton: #{rem(33)};
+
+        position: absolute;
+        top: rem(-40);
+        right: 0;
+        border: none;
+        background-color: transparent;
+        
+        @include square(var(--sizeCrossLineInButton));
+
+        @include hover {
+            span {
+                background-color: var(--color-pink);
+            }
+        }
+        
+        span {
+            @include abs-center;
+            height: rem(2);
+            width: 65%;
+            border-radius: rem(7);
+            background-color: var(--color-light);
+            transition-duration: var(--transition-duration);
+
+            &:first-child {
+                rotate: 45deg;
+            }
+
+            &:last-child {
+                rotate: -45deg;
+            }
+        }
+    }
+}

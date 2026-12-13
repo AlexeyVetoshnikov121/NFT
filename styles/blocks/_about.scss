@@ -1,0 +1,178 @@
+@use '../helpers' as *;
+
+.about {
+    background-color: var(--black-gray);
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        padding-top: rem(40);
+        padding-bottom: rem(80);
+
+        @include laptop {
+            padding-top: rem(20);
+            padding-bottom: rem(60);
+        }
+
+        @include mobile {
+            padding-top: rem(10);
+            padding-bottom: rem(40);
+        }
+    }
+
+    &__company {
+        display: flex;
+        align-items: start;
+        column-gap: rem(155);
+
+        @include laptop {
+            column-gap: rem(120);
+        }
+
+        @include mobile {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            row-gap: rem(40);
+        }
+    }
+
+    &__titles {
+        display: flex;
+        flex-direction: column;
+        width: 54.4%;
+        padding-top: rem(100);
+
+        @include laptop {
+            padding-top: rem(40);
+        }
+
+        @include mobile {
+            width: 80%;
+        }
+    }
+
+    &__description {
+        font-weight: 400;
+        letter-spacing: 31%;
+        line-height: 1.7;
+        margin-bottom: rem(15);
+
+        @include mobile {
+            margin-bottom: rem(8)
+        }
+    }
+
+    &__title {
+        @include flued-text(60, 34);
+        letter-spacing: -0.3%;
+        line-height: 1.2;
+        margin-bottom: rem(22);
+
+        @include mobile {
+            margin-bottom: rem(14)
+        }
+    }
+
+    &__subtitle {
+        font-weight: 400;
+    }
+
+    &__images {
+        position: relative;
+    }
+
+    &__image {
+        min-width: rem(445);
+        min-height: rem(500);
+        border-radius: rem(13);
+
+        @include laptop {
+            min-width: rem(345);
+            min-height: rem(400);
+        }
+
+        @include mobile {
+            min-width: 0;
+            min-height: 0;
+            max-width: rem(345);
+            max-height: rem(400);
+        }
+    }
+    
+    &__astronot {
+        min-width: rem(320);
+        min-height: rem(307);
+
+        @include mobile {
+            min-width: 0;
+            min-height: 0;
+            max-width: rem(320);
+            max-height: rem(307);
+        }
+    }
+
+    .circle-one {
+        position: absolute;
+        left: rem(-60);
+        top: rem(320);
+        --sizeCircle: #{rem(103)};
+        @include flex-center;
+        border-radius: 50%;
+        background-color: var(--color-light);
+        @include square(var(--sizeCircle));
+
+        @include laptop {
+            --sizeCircle: #{rem(83)};
+        }
+
+        @include mobile {
+            --sizeCircle: #{rem(53)};
+            left: rem(-40);
+        }
+
+        &:nth-child(3) {
+            --sizeCircle: #{rem(71)};
+            left: rem(70);
+            top: rem(-40);
+
+            @include laptop {
+                --sizeCircle: #{rem(61)};
+            }
+
+            @include mobile {
+                --sizeCircle: #{rem(51)};
+                top: rem(-20);
+            }
+        }
+        &:last-child {
+            --sizeCircle: #{rem(55)};
+            left: 93%;
+            top: rem(60);
+
+            @include mobile {
+                --sizeCircle: #{rem(45)};
+            }
+        }
+
+        .palette {
+            @include laptop {
+                width: rem(38);
+            }
+
+             @include mobile {
+                width: rem(28);
+            }
+        }
+        .music {
+            @include mobile {
+                width: rem(16);
+            }
+        }
+        .video {
+
+             @include mobile {
+                width: rem(22);
+            }
+        }
+    }
+}

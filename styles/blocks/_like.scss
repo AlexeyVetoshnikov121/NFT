@@ -1,0 +1,35 @@
+@use '../helpers' as *;
+
+.like {
+    position: relative;
+
+    &::after {
+        --sizeCheck: #{rem(13)};
+
+        position: absolute;
+
+        content: '';
+        right: 0;
+        top: 0;
+        @include square(var(--sizeCheck));
+        background-color: var(--color-light);
+        border-radius: 50%;
+    }
+
+    &::before {
+        --sizeCheck: #{rem(11)};
+
+        position: absolute;
+
+        content: '';
+        right: 0;
+        top: rem(1);
+        z-index: 1;
+        @include square(var(--sizeCheck));
+        background: 
+            url("../icons/check.svg") center/rem(8) rem(12) no-repeat,
+            #007AFF;
+        border-radius: 50%;
+
+    }
+}

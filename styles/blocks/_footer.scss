@@ -1,0 +1,228 @@
+@use '../helpers' as *;
+
+.footer {
+    &__inner {
+        display: flex;
+
+        padding-bottom: rem(100);
+        padding-top: rem(60);
+        column-gap: 1rem;
+
+        @include laptop {
+            padding-bottom: rem(80);
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        row-gap: rem(35);
+
+        @include laptop {
+            row-gap: rem(25);
+        }
+
+        &-block {
+            display: flex;
+            flex-direction: column;
+            row-gap: rem(25);
+
+            @include laptop {
+                row-gap: rem(20);
+            }
+        }
+    }
+
+    &__title {
+        font-family: var(--font-family--accent);
+        font-weight: 500;
+    }
+
+    &__subtitle {
+        max-width: rem(366);
+        font-weight: 400;
+        line-height: 1.53;
+    }
+
+    &__theme-switcher {
+        display: flex;
+        left: rem(32);
+        align-items: center;
+        width: rem(37);
+        height: rem(22);
+        background-color: var(--color-light);
+        border-radius: rem(20);
+        column-gap: rem(8);
+        cursor: pointer;
+        transition-duration: var(--transition-duration);
+    }
+
+    &__theme-block {
+        display: flex;
+        justify-content: start;
+        column-gap: rem(6);
+    }
+
+    .circle__theme {
+        position: absolute;
+        translate: rem(15) 0;
+        display: inline-flex;
+        background: var(--gradient-pink);
+        border-radius: 50%;
+        @include square(rem(20));
+        transition-duration: var(--transition-duration);
+
+        &.is-on {
+            translate: rem(2) 0;
+        }
+    }
+
+    &__copyright[class] {
+        display: flex;
+        column-gap: rem(12);
+        color: var(--milk-white);
+        @include flued-text(12, 10);   
+        padding-top: rem(15);
+
+        @include laptop {
+            padding-top: rem(10);
+        }
+    }
+
+    &__contacts {
+        margin-left: auto;
+        margin-top: rem(50);
+
+        &-block {
+            display: grid;
+            row-gap: rem(17);
+
+            @include laptop {
+                row-gap: rem(12);
+            }
+        }
+
+        &-subtitle {
+            font-weight: 400;
+            color: var(--milk-white);
+        }
+    }
+
+    &__list {
+        display: flex;
+
+        @include mobile {
+            display: grid;
+            grid-template-columns: auto auto;
+            row-gap: rem(30);
+        }
+
+        .list__item:last-child {
+            @include laptop {
+                grid-column: -1 / 1;
+            }
+        }
+    }
+    
+    &__block {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(20);
+        margin-right: rem(108);
+
+        @include laptop {
+            margin-right: rem(68);
+            row-gap: rem(14);
+        }
+
+        @include mobile {
+            margin-right: rem(28);
+        }
+
+        &-extra {
+            display: flex;
+            flex-direction: column;
+            row-gap: rem(32);
+
+            @include laptop {
+                row-gap: rem(24);
+            }
+
+            @include mobile {
+                row-gap: rem(18);
+            }
+        }
+    }
+
+    &__block-input {
+        position: relative;
+
+        @include hover {
+            &::after {
+                opacity: 0.6;
+            }
+        }
+    }
+
+    &__circle {
+        --sizeArrowRightLink: #{rem(55)};
+
+        content: '';
+        position: absolute;
+        @include flex-center;
+
+        background-color: var(--color-light);
+        @include square(var(--sizeArrowRightLink));
+        border-radius: 50%;
+        translate: rem(-60) rem(7);
+        transition-duration: var(--transition-duration);
+        cursor: pointer;
+
+        @include laptop {
+            --sizeArrowRightLink: #{rem(50)};
+            translate: rem(-55) rem(4);
+        }
+
+        @include mobile-s {
+            --sizeArrowRightLink: #{rem(45)};
+            translate: rem(-50) rem(5);
+            background-size: rem(18) rem(18);
+        }
+
+        svg {
+            @include mobile {
+                width: rem(20);
+            }
+        }
+    }
+
+    &__input {
+        position: relative;
+        width: rem(306);
+        border-radius: rem(35);
+        border: var(--border);
+        padding: rem(20);
+        background-color: transparent;
+        color: var(--color-light);
+
+        &.is-icon {
+            border: rem(1) solid var(--color-dark);
+            color: var(--color-dark);
+        }
+
+        @include laptop {
+            padding: rem(16);
+            width: rem(250);
+        }
+
+        @include mobile-s {
+            width: rem(210);
+        }
+
+        &::placeholder {
+            @include flued-text(15, 12);
+            color: #A6A6A6;
+        }
+    }
+}

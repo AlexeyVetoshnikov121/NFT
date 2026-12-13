@@ -1,0 +1,29 @@
+@use '../helpers' as *;
+
+.field {
+    padding: rem(15);
+    height: rem(49);
+    background-color: var(--color-gray);
+    border-radius: var(--border-radius);
+    border: none;
+    border-radius: rem(9);
+    color: var(--color-light);
+    @include flued-text(14, 10);
+
+    @include laptop {
+        border-radius: rem(6);
+    }
+
+    &.is-choosen {
+        background-color: rgb(169, 14, 189) !important;
+    }
+
+    &::placeholder {
+        color: #B6B6B6;
+    }
+
+    &.is-icon {
+        color: var(--color-dark);
+        background-color: #e2e3e3;
+    }
+}

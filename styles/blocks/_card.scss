@@ -1,0 +1,103 @@
+@use '../helpers' as *;
+
+.card {
+    --paddingLeftBase: #{rem(5)};
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--black-gray);
+    border-radius: rem(11);
+    padding: rem(8);
+    padding-right: rem(12);
+    padding-bottom: rem(21);
+    row-gap: rem(17);
+     
+    @include mobile-s {
+        padding-bottom: rem(14);
+        padding-right: rem(8);
+        row-gap: rem(8);
+    }
+
+    &__image {
+        border-radius: rem(6);
+
+        @include mobile {
+            width: rem(220);
+        }
+    }
+
+    &__title {
+        padding-left: var(--paddingLeftBase);
+    }
+
+    &__block {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+        padding-left: var(--paddingLeftBase);
+        padding-right: rem(13);
+
+        &-left {
+            display: flex;
+            align-items: center;
+            column-gap: rem(8);
+        }
+
+        &-right {
+            display: flex;
+            flex-direction: column;
+            row-gap: rem(5);
+        }
+
+        &-points {
+            translate: rem(7) 0;
+            padding-left: rem(15);
+            line-height: 1;
+
+            @include mobile {
+                translate: rem(3) 0;
+            }
+        }
+    }
+
+    &-collection {
+        display: flex;
+        align-items: center;
+        column-gap: rem(25);
+        padding: rem(22);
+        padding-right: rem(34);
+        background-color: var(--black-gray);
+        border-radius: rem(9);
+        max-width: rem(582);
+        z-index: 100;
+        
+        @include laptop {
+            padding: rem(14);
+            justify-self: center;
+            align-items: normal;
+            column-gap: rem(16);
+        }
+
+        @include mobile-s {
+            flex-direction: column;
+            row-gap: rem(10);
+            width: 100%;
+            width: rem(250);
+        }
+
+        &-image {
+            border-radius: rem(14);
+            height: 100%;
+
+            @include laptop {
+                max-width: rem(240);
+            }
+
+            @include mobile {
+                max-width: rem(220);
+                border-radius: rem(8);
+            }
+        }
+    }
+}

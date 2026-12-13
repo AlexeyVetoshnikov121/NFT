@@ -1,0 +1,134 @@
+@use '../helpers' as *;
+
+.header {
+
+    &:has(.visually-hidden) {
+        min-height: rem(814);
+    }
+
+    background-color: var(--black-gray);
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: flued(60, 30);
+        column-gap: 1rem;
+    }
+
+    &__search {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: rem(400);
+
+        @include mobile {
+            max-width: rem(250);
+        }
+
+        &-icons {
+            display: flex;
+            align-items: center;
+            column-gap: rem(7);
+
+            svg {   
+                --sizeSvgGroup: #{rem(24)};
+
+                @include square(var(--sizeSvgGroup));
+
+                &:last-child * {
+                    fill: var(--color-pink);
+                }
+
+                @include laptop {
+                    --sizeSvgGroup: #{rem(20)};
+                }
+            }
+        }
+    }
+
+    &__label {
+        --marginLeft: #{rem(75)};
+
+        position: relative;
+        margin-left: var(--marginLeft);
+
+        @include laptop {
+            --marginLeft: #{rem(45)};
+        }
+
+        @include mobile {
+            --marginLeft: #{rem(25)};
+        }
+
+        svg {  
+            --sizeSvg: #{rem(33)};
+
+            @include abs-center;
+            @include square(var(--sizeSvg));
+            left: rem(30);
+
+            content: '';
+
+            @include laptop {
+                --sizeSvg: #{rem(20)};
+            }
+        }
+    }
+
+    &__info {
+        display: flex;
+        align-items: center;
+        column-gap: flued(60, 30);
+    }
+
+    &__overlay {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        row-gap: rem(30);
+        z-index: 100;
+
+        position: absolute;
+        transition-duration: var(--transition-duration);
+
+        &.is-lock {
+            overflow-y: auto;
+        }
+
+        @include mobile-above {
+            display: contents;
+        }
+
+        @include mobile {
+            inset: 0;
+            translate: 0 0;
+            opacity: 1;
+            visibility: visible;
+            background-color: var(--black-gray);
+
+            &:not(.is-expanded) {
+                translate: 200% 0;
+
+                @include hide;
+            }
+        }
+        
+    }
+
+    &__title {
+        &:nth-child(1n):not(:first-child) {
+            font-weight: 400;
+        }
+
+       &.is-gray {
+            &:first-child {
+                color: var(--color-dark) !important; //перебивает стили JS!
+
+                @include hover {
+                    color: var(--color-pink) !important;
+                }
+            }
+       }
+    }
+}

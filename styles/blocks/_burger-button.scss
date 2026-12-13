@@ -1,0 +1,66 @@
+@use '../helpers' as *;
+
+.burger-button {
+    --sizeBurgerButton: #{rem(34)};
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    z-index: 100;
+
+    @include square(var(--sizeBurgerButton));
+
+    @include hover {
+        & > * {
+            background-color: var(--color-pink);
+        }
+    }
+
+    &.is-selected {
+        span {
+            &:first-child {
+                top: 45%;
+                rotate: 45deg;
+            }
+
+            &:nth-child(2) {
+                width: 0%;
+            }
+
+            &:last-child {
+                bottom: 48%;
+                translate: 0 -50%;
+                rotate: -45deg;
+            }
+        }
+    }
+
+    &__span {
+        position: absolute;
+
+        background-color: var(--color-light);
+
+        width: 70%;
+        height: rem(2);
+        border-radius: rem(7);
+        margin-left: rem(4.5);
+        transition-duration: var(--transition-duration);
+
+        @include hover {
+            background-color: var(--color-pink);
+        }
+
+        &:first-child {
+            top: rem(7);
+        }
+
+        &:last-child {
+            bottom: rem(8);
+        }
+    }
+}

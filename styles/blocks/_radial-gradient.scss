@@ -1,0 +1,38 @@
+@use '../helpers' as *;
+
+.radial-gradient {
+    &:not(.is-gradient) {
+        @include visually-hidden;
+    }
+    &.is-gradient {
+        position: absolute;
+
+        --sizeGradient: #{rem(260)};
+        @include square(var(--sizeGradient));
+        box-shadow: rem(400) rem(1) rem(90)#FFC19E;
+        translate: 0 rem(50);
+        border-radius: 50%;
+        z-index: -1;
+
+        @include laptop {
+            box-shadow: rem(350) rem(1) rem(90)#FFC19E;
+        }
+
+        @include mobile-s {
+            box-shadow: rem(100) rem(1) rem(90)#FFC19E;
+            translate: rem(-50) rem(0);
+        }
+
+        &.first {
+            box-shadow: rem(-83) rem(1) rem(90) #FFC19E;
+
+            @include mobile {
+                box-shadow: rem(-83) rem(-50) rem(90) #FFC19E;
+            }
+
+            @include mobile-s {
+                translate: 0 rem(50);
+            }
+        }
+    }
+}

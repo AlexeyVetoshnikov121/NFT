@@ -1,0 +1,27 @@
+@use '../helpers' as *;
+
+.leaderboard {
+    background-color: var(--dark-gray);
+    color: var(--color-light);
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: rem(104);
+        padding-bottom: rem(143);
+        padding-top: rem(95);
+
+        @include laptop {
+            padding-bottom: rem(103);
+            padding-top: rem(85);
+            row-gap: rem(64);
+        }
+
+        @include laptop {
+            padding-bottom: rem(63);
+            padding-top: rem(65);
+            row-gap: rem(44);
+        }
+    }
+}

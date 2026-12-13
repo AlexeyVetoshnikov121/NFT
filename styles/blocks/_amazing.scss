@@ -1,0 +1,56 @@
+@use '../helpers' as *;
+
+.amazing {
+    display: flex;
+    justify-content: center;
+    background-color: var(--black-gray);
+    min-height: rem(754);
+
+    &__inner {
+        padding-top: rem(40);
+    }
+
+    &__block {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+        row-gap: rem(70);
+
+        @include laptop {
+            row-gap: rem(40);
+        }
+
+        @include mobile {
+            row-gap: rem(24);
+        }
+    }
+
+    .header__label {
+        width: 100%;
+        max-width: rem(544);
+        margin-left: 0;
+
+        @include laptop {
+            max-width: rem(444);
+        }
+
+        @include mobile {
+            max-width: rem(344);
+        }
+    }
+
+    &__input {
+        width: 100%;
+        padding-block: rem(19);
+
+        @include laptop {
+            padding-block: rem(16);
+            border-radius: rem(8);
+        }
+
+        @include mobile {
+            max-width: 100%;
+        }
+    }
+}

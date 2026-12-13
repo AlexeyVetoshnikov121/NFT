@@ -1,0 +1,48 @@
+@use '../helpers' as *;
+
+.person-card {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    &__image {
+        margin-bottom: rem(25);
+
+        @include mobile {
+            margin-bottom: rem(15);
+            width: rem(130);
+        }
+    }
+
+    &__points {
+        padding-left: rem(18);
+
+        &::after {
+            width: rem(14);
+            height: rem(21);
+            background: url("../icons/point-universe.svg") center/cover no-repeat;
+        }
+
+        @include mobile {
+            padding-left: rem(14);
+
+            &::after {
+                width: rem(10);
+                height: rem(16);
+            }
+        }
+    }
+
+    &__number {
+        --sizeNumberOnPerson: #{rem(31)};
+
+        @include square(var(--sizeNumberOnPerson));
+        @include flex-center;
+
+        position: absolute;
+        translate: 0 rem(-10);
+        background-color: var(--color-light);
+        border-radius: 50%;
+        color: var(--dark-gray);
+    }
+}
